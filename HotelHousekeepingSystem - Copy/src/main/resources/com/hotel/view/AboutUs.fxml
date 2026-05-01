@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.shape.Circle?>
+
+<VBox spacing="40" alignment="TOP_CENTER" stylesheets="@css/application.css" 
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.hotel.controller.AboutUsController" styleClass="view-container">
+    
+    <padding>
+        <Insets top="60" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <!-- App Info Header -->
+    <VBox spacing="15" alignment="CENTER">
+        <StackPane>
+            <Circle radius="60" fill="#1d4ed8" />
+            <ImageView fitHeight="80" fitWidth="80">
+                <image>
+                    <Image url="@images/logo.png" />
+                </image>
+            </ImageView>
+        </StackPane>
+        <Label text="Bahir Dar Hotel Management" styleClass="hero-title" style="-fx-text-fill: #1d4ed8;"/>
+        <Label fx:id="versionLabel" text="Version 2.0.4" styleClass="hero-subtitle" style="-fx-text-fill: #64748b;"/>
+    </VBox>
+
+    <Separator maxWidth="600"/>
+
+    <!-- Mission & Description -->
+    <VBox spacing="20" maxWidth="700" styleClass="glass-pane">
+        <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+        <Label text="Our Mission" styleClass="section-title"/>
+        <Label text="To provide world-class housekeeping management solutions that empower hotel staff and ensure the highest standards of cleanliness and guest satisfaction." 
+               wrapText="true" style="-fx-font-size: 16px; -fx-text-fill: #334155; -fx-line-spacing: 5;"/>
+        
+        <Label text="Key Features" styleClass="section-title" style="-fx-padding: 10 0 0 0;"/>
+        <GridPane hgap="20" vgap="15">
+            <Label text="• Real-time Room Status" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="feature-text"/>
+            <Label text="• Inventory Management" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="feature-text"/>
+            <Label text="• Maintenance Logging" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="feature-text"/>
+            <Label text="• Performance Reporting" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="feature-text"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Footer / Link -->
+    <VBox spacing="10" alignment="CENTER">
+        <Label text="© 2024 Hotel Solutions Inc." style="-fx-text-fill: #94a3b8;"/>
+        <Hyperlink text="www.hotelhousekeeping.com" onAction="#openWebsite" style="-fx-text-fill: #3b82f6;"/>
+    </VBox>
+
+</VBox>

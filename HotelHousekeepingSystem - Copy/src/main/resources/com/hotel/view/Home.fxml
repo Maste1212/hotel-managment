@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.*?>
+
+<VBox spacing="30" alignment="TOP_CENTER" stylesheets="@css/application.css" 
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="com.hotel.controller.HomeController" styleClass="view-container">
+    
+    <padding>
+        <Insets top="40" right="40" bottom="40" left="40"/>
+    </padding>
+
+    <!-- Hero Section -->
+    <VBox spacing="10" alignment="CENTER_LEFT" styleClass="hero-card" maxWidth="Infinity">
+        <Label fx:id="welcomeLabel" text="Welcome Back, Administrator" styleClass="hero-title"/>
+        <Label fx:id="timeLabel" text="Tuesday, October 24, 2023" styleClass="hero-subtitle"/>
+    </VBox>
+
+    <!-- Quick Stats Summary -->
+    <HBox fx:id="statsContainer" spacing="20" alignment="CENTER">
+        <VBox spacing="10" alignment="CENTER" styleClass="stat-card" prefWidth="180" onMouseClicked="#handleStatTotal">
+            <Label text="🏨 Total Rooms" styleClass="stat-label"/>
+            <Label fx:id="totalRoomsLabel" text="0" styleClass="stat-value"/>
+        </VBox>
+        <VBox spacing="10" alignment="CENTER" styleClass="stat-card" prefWidth="180" onMouseClicked="#handleStatOccupied">
+            <Label text="🟢 Occupied" styleClass="stat-label"/>
+            <Label fx:id="occupiedLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #10b981;"/>
+        </VBox>
+        <VBox spacing="10" alignment="CENTER" styleClass="stat-card" prefWidth="180" onMouseClicked="#handleStatCleaning">
+            <Label text="🧹 Cleaning Needed" styleClass="stat-label"/>
+            <Label fx:id="cleaningLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #f59e0b;"/>
+        </VBox>
+        <VBox spacing="10" alignment="CENTER" styleClass="stat-card" prefWidth="180" onMouseClicked="#handleStatMaintenance">
+            <Label text="🛠️ Maintenance" styleClass="stat-label"/>
+            <Label fx:id="maintenanceLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #ef4444;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Recent Activity & Quick Actions -->
+    <HBox fx:id="activityContainer" spacing="30" alignment="CENTER">
+        <VBox spacing="15" styleClass="glass-pane" prefWidth="400" alignment="TOP_LEFT">
+            <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+            <Label text="Recent Activity" styleClass="section-title"/>
+            <VBox spacing="10">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Circle radius="4" fill="#3b82f6"/>
+                    <Label text="Room 101 cleaning completed by John" styleClass="activity-text"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Circle radius="4" fill="#10b981"/>
+                    <Label text="New maintenance log for Room 204" styleClass="activity-text"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Circle radius="4" fill="#f59e0b"/>
+                    <Label text="Inventory alert: Low stock on Towels" styleClass="activity-text"/>
+                </HBox>
+            </VBox>
+        </VBox>
+
+        <VBox spacing="20" alignment="CENTER" prefWidth="300">
+            <Button text="View Dashboard" onAction="#handleQuickStats" styleClass="button-primary" maxWidth="Infinity" prefHeight="45"/>
+            <Button text="Manage Schedule" onAction="#handleNewTask" styleClass="button-secondary" maxWidth="Infinity" prefHeight="45"/>
+        </VBox>
+    </HBox>
+
+</VBox>

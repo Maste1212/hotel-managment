@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Text?>
+
+<VBox stylesheets="@css/application.css" spacing="30" styleClass="glass-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.GuestServicesController">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <VBox spacing="15" styleClass="form-card">
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <Label styleClass="subtitle-label" text="Hotel Status Board" />
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <javafx.scene.shape.Circle radius="6" fill="#22c55e" />
+                    <Label text="Free" style="-fx-font-size: 11px;"/>
+                </HBox>
+                <HBox spacing="5" alignment="CENTER_LEFT">
+                    <javafx.scene.shape.Circle radius="6" fill="#94a3b8" />
+                    <Label text="Occupied / Busy" style="-fx-font-size: 11px;"/>
+                </HBox>
+            </HBox>
+        </HBox>
+        <Label text="Please select your room to target your service requests:" style="-fx-text-fill: #0f172a; -fx-font-size: 12px;"/>
+        <FlowPane fx:id="roomGrid" hgap="10" vgap="10" prefWrapLength="800" />
+    </VBox>
+
+    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+        <FlowPane hgap="25" vgap="25" prefWrapLength="800">
+            
+            <!-- Room Cleaning -->
+            <VBox spacing="15" styleClass="service-card" prefWidth="250">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <StackPane styleClass="service-icon-container">
+                        <Label text="🧹" style="-fx-font-size: 24px;"/>
+                    </StackPane>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label text="POPULAR" styleClass="service-badge" />
+                </HBox>
+                <Label text="Room Cleaning" styleClass="service-title" />
+                <Label text="Full professional cleaning, dusting, and bed making." styleClass="service-description" wrapText="true" />
+                <Button text="Order Now" onAction="#handleCleaning" maxWidth="Infinity" styleClass="button-primary" />
+            </VBox>
+
+            <!-- Laundry -->
+            <VBox spacing="15" styleClass="service-card" prefWidth="250">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <StackPane styleClass="service-icon-container">
+                        <Label text="🧺" style="-fx-font-size: 24px;"/>
+                    </StackPane>
+                </HBox>
+                <Label text="Laundry Service" styleClass="service-title" />
+                <Label text="Express wash and iron for your clothes." styleClass="service-description" wrapText="true" />
+                <Button text="Order Now" onAction="#handleLaundry" maxWidth="Infinity" styleClass="button-primary" />
+            </VBox>
+
+            <!-- Towels -->
+            <VBox spacing="15" styleClass="service-card" prefWidth="250">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <StackPane styleClass="service-icon-container">
+                        <Label text="🧖" style="-fx-font-size: 24px;"/>
+                    </StackPane>
+                </HBox>
+                <Label text="Fresh Towels" styleClass="service-title" />
+                <Label text="Delivery of clean towels and face cloths." styleClass="service-description" wrapText="true" />
+                <Button text="Order Now" onAction="#handleTowels" maxWidth="Infinity" styleClass="button-primary" />
+            </VBox>
+
+            <!-- Toiletries -->
+            <VBox spacing="15" styleClass="service-card" prefWidth="250">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <StackPane styleClass="service-icon-container">
+                        <Label text="🧴" style="-fx-font-size: 24px;"/>
+                    </StackPane>
+                </HBox>
+                <Label text="Toiletries Refill" styleClass="service-title" />
+                <Label text="Soap, Shampoos, and other essential kits." styleClass="service-description" wrapText="true" />
+                <Button text="Order Now" onAction="#handleToiletries" maxWidth="Infinity" styleClass="button-primary" />
+            </VBox>
+
+            <!-- Maintenance -->
+            <VBox spacing="15" styleClass="service-card" prefWidth="250">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <StackPane styleClass="service-icon-container">
+                        <Label text="🛠️" style="-fx-font-size: 24px;"/>
+                    </StackPane>
+                </HBox>
+                <Label text="Maintenance" styleClass="service-title" />
+                <Label text="AC repair, plumbing, or electrical help." styleClass="service-description" wrapText="true" />
+                <Button text="Order Now" onAction="#handleMaintenance" maxWidth="Infinity" styleClass="button-primary" />
+            </VBox>
+
+            <!-- Wake Up Call -->
+            <VBox spacing="15" styleClass="service-card" prefWidth="250">
+                <HBox alignment="CENTER_LEFT" spacing="15">
+                    <StackPane styleClass="service-icon-container">
+                        <Label text="⏰" style="-fx-font-size: 24px;"/>
+                    </StackPane>
+                </HBox>
+                <Label text="General Help" styleClass="service-title" />
+                <Label text="Need anything else? Connect with us." styleClass="service-description" wrapText="true" />
+                <Button text="Connect" onAction="#handleHelp" maxWidth="Infinity" styleClass="button-primary" />
+            </VBox>
+
+        </FlowPane>
+    </ScrollPane>
+
+    <HBox alignment="CENTER">
+        <Label fx:id="statusLabel" style="-fx-text-fill: #16a34a; -fx-font-weight: bold;" />
+    </HBox>
+</VBox>

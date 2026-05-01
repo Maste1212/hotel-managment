@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox stylesheets="@css/application.css" spacing="20" styleClass="glass-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.RequestCenterController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label styleClass="title-label" text="💬 Request Center" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Label fx:id="roleLabel" style="-fx-text-fill: #64748b; -fx-font-weight: bold;" text="Role: STAFF" />
+    </HBox>
+
+    <SplitPane fx:id="splitPane" dividerPositions="0.65" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+        
+        <!-- Left Side: List of Requests -->
+        <VBox spacing="10">
+            <FlowPane hgap="10" vgap="10" alignment="CENTER_LEFT">
+                <Label styleClass="subtitle-label" text="📜 Communication Logs" />
+                <Region prefWidth="20" />
+                <TextField fx:id="searchField" promptText="Search messages or staff..." styleClass="text-field" prefWidth="250" />
+                <ComboBox fx:id="pageSizeCombo" prefWidth="80" styleClass="text-field" />
+                <Button text="Refresh" onAction="#loadData" styleClass="button-secondary" />
+            </FlowPane>
+            
+            <TableView fx:id="requestTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idCol" text="ID" prefWidth="55" />
+                    <TableColumn fx:id="staffCol" text="From/To" prefWidth="130" />
+                    <TableColumn fx:id="directionCol" text="Direction" prefWidth="130" />
+                    <TableColumn fx:id="categoryCol" text="Category" prefWidth="90" />
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="90" />
+                    <TableColumn fx:id="dateCol" text="Timestamp" prefWidth="140" />
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER" spacing="10">
+                <Pagination fx:id="pagination" maxPageIndicatorCount="5" pageCount="1" />
+            </HBox>
+        </VBox>
+
+        <!-- Right Side: Details / Response Form / Submit Form -->
+        <VBox fx:id="interactionPane" spacing="15" style="-fx-padding: 15;" styleClass="form-card">
+            <Label fx:id="interactionTitle" styleClass="subtitle-label" text="🔍 Communication Details" />
+            
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+                <VBox spacing="15">
+                    <!-- Display Section (Common) -->
+                    <VBox fx:id="displayArea" spacing="10" visible="false" managed="false" style="-fx-background-color: #f8fafc; -fx-padding: 15; -fx-background-radius: 12; -fx-border-color: #e2e8f0; -fx-border-radius: 12;">
+                        <Label fx:id="senderLabel" text="Original Message:" style="-fx-font-weight: bold; -fx-text-fill: #475569;" />
+                        <TextArea fx:id="messageDisplay" editable="false" wrapText="true" prefHeight="80" styleClass="text-area-read-only" style="-fx-background-color: transparent; -fx-background-insets: 0;" />
+                        
+                        <Separator />
+                        
+                        <Label fx:id="recipientLabel" text="Response:" style="-fx-font-weight: bold; -fx-text-fill: #475569;" />
+                        <TextArea fx:id="responseDisplay" editable="false" wrapText="true" prefHeight="80" styleClass="text-area-read-only" style="-fx-background-color: transparent; -fx-background-insets: 0;" />
+                    </VBox>
+
+                    <!-- Submit Form (For Guests & Staff) -->
+                    <VBox fx:id="submitForm" spacing="10">
+                        <HBox fx:id="recipientSelectionBox" spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Send To:" />
+                            <ComboBox fx:id="recipientCombo" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+                        </HBox>
+
+                        <Label text="Category:" />
+                        <ComboBox fx:id="categoryCombo" maxWidth="Infinity" styleClass="text-field" />
+                        
+                        <Label text="Your Message:" />
+                        <TextArea fx:id="messageInput" prefHeight="100" promptText="Type your message here..." wrapText="true" styleClass="text-area" />
+                        
+                        <Button text="Send Message" onAction="#handleSubmit" styleClass="button-primary" maxWidth="Infinity" />
+                    </VBox>
+
+                    <!-- Response Form (For Resolvers) -->
+                    <VBox fx:id="responseForm" spacing="10" visible="false" managed="false">
+                        <Label text="Your Response:" />
+                        <TextArea fx:id="responseInput" prefHeight="100" promptText="Enter your reply..." wrapText="true" styleClass="text-area" />
+                        
+                        <VBox spacing="10">
+                            <HBox spacing="10">
+                                <Button text="Accept / In-Progress" onAction="#handleAccept" styleClass="button-secondary" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                <Button text="Mark as Resolved" onAction="#handleResolve" styleClass="button-primary" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                            </HBox>
+                            <Button text="Send Response Only" onAction="#handleReply" style="-fx-background-color: #f1f5f9; -fx-text-fill: #475569;" maxWidth="Infinity" />
+                        </VBox>
+                    </VBox>
+
+                    <!-- Feedback Form (For Guests on Resolved Requests) -->
+                    <VBox fx:id="feedbackForm" spacing="15" visible="false" managed="false" style="-fx-border-color: #3b82f6; -fx-border-width: 1; -fx-border-radius: 12; -fx-padding: 15; -fx-background-color: #eff6ff;">
+                        <Label text="Rate Service &amp; Suggestions" style="-fx-font-weight: bold; -fx-text-fill: #1e3a8a;" />
+                        
+                        <HBox spacing="10" alignment="CENTER">
+                            <Label text="Quality (1-5 Stars):" />
+                            <ComboBox fx:id="ratingCombo" prefWidth="80" />
+                        </HBox>
+
+                        <Label text="Your Suggestions:" />
+                        <TextArea fx:id="feedbackInput" prefHeight="80" promptText="Improve our service..." wrapText="true" styleClass="text-area" />
+                        
+                        <Button text="Submit Feedback" onAction="#handleSubmitFeedback" styleClass="button-primary" maxWidth="Infinity" />
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            
+            <Label fx:id="statusMessage" styleClass="status-label-success" />
+        </VBox>
+    </SplitPane>
+</VBox>

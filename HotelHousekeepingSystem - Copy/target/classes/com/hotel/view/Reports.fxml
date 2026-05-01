@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox stylesheets="@css/application.css" spacing="20" styleClass="glass-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.ReportController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label styleClass="title-label" text="Data Reports &amp; Analytics" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Export Cleaning Schedule (Excel)" onAction="#handleExportCleaningExcel" styleClass="button-secondary" />
+    </HBox>
+
+    <Accordion VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+        <panes>
+            <TitledPane text="🛠️ Maintenance Logs" animated="true" expanded="true">
+                <VBox spacing="15" style="-fx-padding: 10;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Search:" />
+                        <ComboBox fx:id="mSearchBy" prefWidth="120" styleClass="text-field" />
+                        <TextField fx:id="mSearchField" promptText="Search tasks..." HBox.hgrow="ALWAYS" styleClass="text-field" />
+                        <Button text="Add New" onAction="#handleShowAddMaintenance" styleClass="button-primary" />
+                        <Button text="Export PDF" onAction="#handleExportMaintenancePDF" styleClass="button-secondary" />
+                        <Button text="Delete" onAction="#handleDeleteMaintenance" styleClass="button-secondary" />
+                    </HBox>
+
+                    <!-- Inline Add Form (Maintenance) -->
+                    <VBox fx:id="mAddForm" spacing="15" visible="false" managed="false" styleClass="form-card">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="subtitle-label" text="Add New Maintenance Record" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button text="X" onAction="#handleCancelMaintenance" style="-fx-background-color: transparent; -fx-text-fill: #0f172a; -fx-font-size: 16px; -fx-cursor: hand;" />
+                        </HBox>
+                        <GridPane hgap="10" vgap="15">
+                            <Label text="Room Number:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                            <TextField fx:id="mRoomField" styleClass="text-field" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                            
+                            <Label text="Issue:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                            <TextField fx:id="mIssueField" styleClass="text-field" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                            
+                            <Label text="Reporter:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                            <TextField fx:id="mReporterField" styleClass="text-field" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                        </GridPane>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Label fx:id="mStatusLabel" styleClass="status-label-success" />
+                            <Button text="Save Record" onAction="#handleSaveMaintenance" styleClass="button-primary" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- Maintenance Table Section -->
+                    <VBox spacing="10" VBox.vgrow="ALWAYS">
+                        <Pagination fx:id="mPagination" VBox.vgrow="ALWAYS" />
+                        <TableView fx:id="maintenanceTable" visible="false" managed="false" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="mIdCol" text="ID" prefWidth="50" />
+                                <TableColumn fx:id="mRoomCol" text="Room" prefWidth="120" />
+                                <TableColumn fx:id="mIssueCol" text="Issue" prefWidth="250" />
+                                <TableColumn fx:id="mStatusCol" text="Status" prefWidth="120" />
+                            </columns>
+                        </TableView>
+                        
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Label text="Rows per page:" />
+                            <ComboBox fx:id="mPageSizeCombo" prefWidth="80" />
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </TitledPane>
+
+            <TitledPane text="📦 Inventory Status" animated="true" expanded="false">
+                <VBox spacing="15" style="-fx-padding: 10;">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Search:" />
+                        <ComboBox fx:id="iSearchBy" prefWidth="120" styleClass="text-field" />
+                        <TextField fx:id="iSearchField" promptText="Search items..." prefWidth="250" styleClass="text-field" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button text="Add New Item" onAction="#handleShowAddInventory" styleClass="button-primary" />
+                        <Button text="Export Order (Word)" onAction="#handleExportInventoryWord" styleClass="button-secondary" />
+                        <Button text="Delete" onAction="#handleDeleteInventory" styleClass="button-secondary" />
+                    </HBox>
+
+                    <!-- Inline Add Form (Inventory) -->
+                    <VBox fx:id="iAddForm" spacing="15" visible="false" managed="false" styleClass="form-card">
+                        <HBox alignment="CENTER_LEFT">
+                            <Label styleClass="subtitle-label" text="Add New Inventory Item" />
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button text="X" onAction="#handleCancelInventory" style="-fx-background-color: transparent; -fx-text-fill: #0f172a; -fx-font-size: 16px; -fx-cursor: hand;" />
+                        </HBox>
+                        <GridPane hgap="10" vgap="15">
+                            <Label text="Item Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                            <TextField fx:id="iNameField" styleClass="text-field" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                            
+                            <Label text="Current Qty:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                            <TextField fx:id="iQtyField" styleClass="text-field" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                            
+                            <Label text="Threshold:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                            <TextField fx:id="iThreshField" styleClass="text-field" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+                        </GridPane>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Label fx:id="iStatusLabel" styleClass="status-label-success" />
+                            <Button text="Save Item" onAction="#handleSaveInventory" styleClass="button-primary" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- Inventory Table Section -->
+                    <VBox spacing="10" VBox.vgrow="ALWAYS">
+                        <Pagination fx:id="iPagination" VBox.vgrow="ALWAYS" />
+                        <TableView fx:id="inventoryTable" visible="false" managed="false" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="iIdCol" text="ID" prefWidth="50" />
+                                <TableColumn fx:id="iNameCol" text="Item Name" prefWidth="250" />
+                                <TableColumn fx:id="iQtyCol" text="Qty" prefWidth="100" />
+                                <TableColumn fx:id="iThreshCol" text="Threshold" prefWidth="100" />
+                            </columns>
+                        </TableView>
+                        
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Label text="Rows per page:" />
+                            <ComboBox fx:id="iPageSizeCombo" prefWidth="80" />
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </TitledPane>
+
+            <TitledPane text="📊 Staff Performance Analytics" animated="true" expanded="false">
+                <VBox spacing="15" style="-fx-padding: 10;">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Filter Staff:" />
+                        <TextField fx:id="pSearchField" promptText="Enter staff name..." prefWidth="250" styleClass="text-field" />
+                    </HBox>
+                    <VBox spacing="10" VBox.vgrow="ALWAYS">
+                        <Pagination fx:id="pPagination" VBox.vgrow="ALWAYS" />
+                        <TableView fx:id="performanceTable" visible="false" managed="false" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="pRoomCol" text="Room Number" prefWidth="120" />
+                                <TableColumn fx:id="pStaffCol" text="Staff Name" prefWidth="150" />
+                                <TableColumn fx:id="pActionCol" text="Action" prefWidth="120" />
+                                <TableColumn fx:id="pDurationCol" text="Duration (min)" prefWidth="120" />
+                                <TableColumn fx:id="pTimeCol" text="Timestamp" prefWidth="180" />
+                            </columns>
+                        </TableView>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Label text="Rows per page:" />
+                            <ComboBox fx:id="pPageSizeCombo" prefWidth="80" />
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </TitledPane>
+
+            <TitledPane text="📋 Inventory Consumption Logs" animated="true" expanded="false">
+                <VBox spacing="15" style="-fx-padding: 10;">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Filter Item:" />
+                        <TextField fx:id="cSearchField" promptText="Enter item name..." prefWidth="250" styleClass="text-field" />
+                    </HBox>
+                    <VBox spacing="10" VBox.vgrow="ALWAYS">
+                        <Pagination fx:id="cPagination" VBox.vgrow="ALWAYS" />
+                        <TableView fx:id="consumptionTable" visible="false" managed="false" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="cItemCol" text="Item Name" prefWidth="200" />
+                                <TableColumn fx:id="cChangeCol" text="Qty Change" prefWidth="120" />
+                                <TableColumn fx:id="cActionCol" text="Action" prefWidth="120" />
+                                <TableColumn fx:id="cTimeCol" text="Timestamp" prefWidth="180" />
+                            </columns>
+                        </TableView>
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Label text="Rows per page:" />
+                            <ComboBox fx:id="cPageSizeCombo" prefWidth="80" />
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </TitledPane>
+        </panes>
+    </Accordion>
+</VBox>

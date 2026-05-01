@@ -1,0 +1,99 @@
+2026-04-30 13:22:50 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-04-30 13:22:50 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-30 13:22:50 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@23c957ba
+2026-04-30 13:22:50 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-30 13:22:50 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-04-30 13:27:25 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-04-30 13:27:25 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-30 13:27:26 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@16fcae49
+2026-04-30 13:27:26 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-30 13:27:26 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-04-30 13:50:42 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-04-30 13:50:42 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-30 13:50:42 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4ab48712
+2026-04-30 13:50:42 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-30 13:50:42 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-04-30 13:50:44 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-04-30 13:50:44 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-30 13:50:44 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1e56e787
+2026-04-30 13:50:44 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-30 13:50:44 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-04-30 13:58:07 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-04-30 13:58:07 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-30 13:58:07 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4ab48712
+2026-04-30 13:58:07 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-30 13:58:07 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-04-30 13:58:11 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-04-30 13:58:11 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-30 13:58:11 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1e56e787
+2026-04-30 13:58:11 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-30 13:58:11 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-04-30 14:37:23 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-04-30 14:37:23 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-30 14:37:23 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@490c5086
+2026-04-30 14:37:23 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-30 14:37:23 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-04-30 14:41:50 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-04-30 14:41:50 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-30 14:41:50 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4cf7659a
+2026-04-30 14:41:50 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-30 14:41:50 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-04-30 14:42:47 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-04-30 14:42:47 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-30 14:42:47 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2a4fabc2
+2026-04-30 14:42:47 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-30 14:42:47 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-04-30 14:46:27 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-04-30 14:46:27 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-04-30 14:46:28 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2a4fabc2
+2026-04-30 14:46:28 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-04-30 14:46:28 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-05-01 08:19:24 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 08:19:24 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 08:19:25 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4b7e0c01
+2026-05-01 08:19:25 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-01 08:19:25 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-05-01 08:22:55 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 08:22:55 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 08:22:56 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@38c9d72
+2026-05-01 08:22:56 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-01 08:22:56 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-05-01 08:25:08 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 08:25:08 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 08:25:09 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4ab48712
+2026-05-01 08:25:09 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-01 08:25:09 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-05-01 08:33:23 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 08:33:23 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 08:33:24 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4ab48712
+2026-05-01 08:33:24 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-01 08:33:24 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-05-01 08:45:42 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 08:45:42 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 08:45:43 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1e56e787
+2026-05-01 08:45:43 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-01 08:45:43 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-05-01 08:53:32 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 08:53:32 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 08:53:32 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4ab48712
+2026-05-01 08:53:32 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-01 08:53:32 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-05-01 09:16:14 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 09:16:14 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 09:25:26 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 09:25:26 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 09:29:07 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 09:29:07 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 09:29:07 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@46ae527d
+2026-05-01 09:29:07 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-01 09:29:07 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-05-01 09:36:34 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 09:36:34 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 09:36:35 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2ea52fae
+2026-05-01 09:36:35 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-01 09:36:35 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!
+2026-05-01 09:44:54 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connecting to Remote MySQL at: jdbc:mysql://localhost:3306/hotel_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+2026-05-01 09:44:54 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-05-01 09:44:54 [JavaFX Application Thread] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@260047de
+2026-05-01 09:44:54 [JavaFX Application Thread] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-05-01 09:44:54 [JavaFX Application Thread] INFO  com.hotel.service.DatabaseService - Connection Pool Initialized Successfully!

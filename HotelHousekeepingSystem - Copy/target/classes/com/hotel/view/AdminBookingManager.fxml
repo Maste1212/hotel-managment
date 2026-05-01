@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox stylesheets="@css/application.css" spacing="20" styleClass="view-container" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.AdminBookingController">
+    <padding>
+        <Insets top="20" right="30" bottom="20" left="30"/>
+    </padding>
+
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label styleClass="hero-title" text="🛎️ Global Reservation Hub" style="-fx-text-fill: #1d4ed8; -fx-font-size: 28px;" />
+            <Label text="Monitor guest check-ins, VIP status, and administrative direct entry." style="-fx-text-fill: #64748b;" />
+        </VBox>
+        <HBox spacing="10">
+            <Button text="Add Direct Entry" onAction="#handleAdd" styleClass="button-primary" minWidth="160" />
+            <Button text="Delete Entry" onAction="#handleDelete" styleClass="button-secondary" minWidth="130" />
+            <Button text="Refresh Hub" onAction="#handleRefresh" styleClass="button-secondary" />
+        </HBox>
+    </HBox>
+
+    <StackPane VBox.vgrow="ALWAYS">
+        <!-- Master Table View -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <TableView fx:id="bookingTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="vipCol" text="VIP" prefWidth="60" minWidth="60" />
+                    <TableColumn fx:id="guestCol" text="Guest Full Name" prefWidth="180" minWidth="150" />
+                    <TableColumn fx:id="nationalityCol" text="Nationality" prefWidth="120" minWidth="100" />
+                    <TableColumn fx:id="roomCol" text="Room" prefWidth="80" minWidth="70" />
+                    <TableColumn fx:id="paxCol" text="Pax (A/C)" prefWidth="100" minWidth="90" />
+                    <TableColumn fx:id="emailCol" text="Guest Email" prefWidth="180" minWidth="150" />
+                    <TableColumn fx:id="phoneCol" text="Phone" prefWidth="120" minWidth="110" />
+                    <TableColumn fx:id="idNumCol" text="ID / Passport" prefWidth="140" minWidth="120" />
+                    <TableColumn fx:id="checkInCol" text="Check-In" prefWidth="120" minWidth="110" />
+                    <TableColumn fx:id="checkOutCol" text="Check-Out" prefWidth="120" minWidth="110" />
+                    <TableColumn fx:id="amountCol" text="Total ($)" prefWidth="100" minWidth="90" />
+                    <TableColumn fx:id="statusCol" text="Status" prefWidth="110" minWidth="100" />
+                    <TableColumn fx:id="staffCol" text="Assigned Staff" prefWidth="160" minWidth="140" />
+                </columns>
+            </TableView>
+            
+            <HBox spacing="20">
+                <VBox fx:id="assignmentPanel" spacing="15" styleClass="glass-pane" style="-fx-padding: 20;" visible="false" managed="false" HBox.hgrow="ALWAYS">
+                    <Label styleClass="section-title" text="👤 Staff Assignment Control" />
+                    <HBox spacing="20" alignment="CENTER_LEFT">
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Assign to Hospitality Specialist" style="-fx-font-weight: bold;" />
+                            <ComboBox fx:id="staffCombo" promptText="Select Specialist" maxWidth="Infinity" styleClass="text-field" />
+                        </VBox>
+                        <VBox alignment="BOTTOM_CENTER">
+                            <Button text="Deploy Staff" onAction="#handleAssign" styleClass="button-primary" prefHeight="45" prefWidth="180" />
+                        </VBox>
+                    </HBox>
+                </VBox>
+                
+                <VBox fx:id="detailsPanel" spacing="10" styleClass="glass-pane" style="-fx-padding: 20;" visible="false" managed="false" minWidth="350">
+                    <Label styleClass="section-title" text="📝 Special Requests Preview" />
+                    <TextArea fx:id="requestsText" editable="false" wrapText="true" VBox.vgrow="ALWAYS" styleClass="text-area" prefRowCount="3" />
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Floating Direct Entry Form Overlay -->
+        <VBox fx:id="detailFormPane" maxWidth="550" maxHeight="750" spacing="15" styleClass="form-card" visible="false" managed="false" StackPane.alignment="CENTER">
+            <HBox alignment="CENTER_LEFT">
+                <VBox>
+                    <Label styleClass="subtitle-label" text="📝 Administrative Direct Entry" />
+                    <Label text="Register guest manually in the international database." style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="✕" onAction="#handleCancelForm" style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 22px; -fx-cursor: hand;" />
+            </HBox>
+
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS" hbarPolicy="NEVER">
+                <VBox spacing="15">
+                    <GridPane hgap="15" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="140" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+
+                        <!-- Guest Info -->
+                        <Label text="Guest Full Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formGuestName" styleClass="text-field" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                        <Label text="Guest Email:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formEmail" styleClass="text-field" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                        <Label text="Phone Number:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formPhone" styleClass="text-field" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                        <Label text="Nationality:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formNationality" styleClass="text-field" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                        <Label text="ID / Passport No:" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formIdNum" styleClass="text-field" GridPane.rowIndex="4" GridPane.columnIndex="1" />
+
+                        <Separator GridPane.rowIndex="5" GridPane.columnSpan="2" />
+
+                        <!-- Logistics -->
+                        <Label text="Select Room:" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="formRoomCombo" maxWidth="Infinity" styleClass="combo-box" GridPane.rowIndex="6" GridPane.columnIndex="1" />
+
+                        <Label text="Check-In Date:" GridPane.rowIndex="7" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <DatePicker fx:id="formCheckIn" maxWidth="Infinity" styleClass="date-picker" GridPane.rowIndex="7" GridPane.columnIndex="1" />
+
+                        <Label text="Check-Out Date:" GridPane.rowIndex="8" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <DatePicker fx:id="formCheckOut" maxWidth="Infinity" styleClass="date-picker" GridPane.rowIndex="8" GridPane.columnIndex="1" />
+
+                        <Label text="Adults / Children:" GridPane.rowIndex="9" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <HBox spacing="10" GridPane.rowIndex="9" GridPane.columnIndex="1">
+                            <TextField fx:id="formAdults" promptText="Adults" styleClass="text-field" HBox.hgrow="ALWAYS" />
+                            <TextField fx:id="formChildren" promptText="Children" styleClass="text-field" HBox.hgrow="ALWAYS" />
+                        </HBox>
+
+                        <Label text="Total Amount ($):" GridPane.rowIndex="10" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formAmount" styleClass="text-field" GridPane.rowIndex="10" GridPane.columnIndex="1" />
+
+                        <Separator GridPane.rowIndex="11" GridPane.columnSpan="2" />
+
+                        <!-- Extras -->
+                        <Label text="Guest Classification:" GridPane.rowIndex="12" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <HBox spacing="15" alignment="CENTER_LEFT" GridPane.rowIndex="12" GridPane.columnIndex="1">
+                            <Label text="High Priority VIP Access" style="-fx-text-fill: #1d4ed8; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" />
+                            <CheckBox fx:id="formVipCheck" />
+                        </HBox>
+
+                        <Label text="Special Requests:" GridPane.rowIndex="13" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextArea fx:id="formRequests" styleClass="text-area" prefRowCount="3" GridPane.rowIndex="13" GridPane.columnIndex="1" />
+                    </GridPane>
+
+                    <HBox spacing="15" alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+                        <Label fx:id="formStatusLabel" styleClass="status-label-success" wrapText="true" />
+                        <Button text="Register &amp; Finalize" onAction="#handleSaveEntry" styleClass="button-primary" minWidth="200" prefHeight="45" />
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </StackPane>
+</VBox>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<StackPane stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" 
+           fx:controller="com.hotel.controller.LoginController" styleClass="root">
+    
+    <ScrollPane fitToWidth="true" styleClass="transparent-scroll" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" maxWidth="500">
+        <VBox alignment="CENTER" spacing="15" styleClass="glass-pane">
+            <padding>
+                <Insets top="20" right="35" bottom="20" left="35"/>
+            </padding>
+            
+            <HBox alignment="CENTER" style="-fx-padding: 0 0 10 0;">
+                 <Button text="⬅   Back to Role" onAction="#handleBackTransition" styleClass="button-back" prefWidth="280.0" />
+            </HBox>
+    
+            <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true">
+                <image>
+                    <Image url="@images/logo.png" />
+                </image>
+            </ImageView>
+            
+            <VBox alignment="CENTER" spacing="5">
+                <Label fx:id="mainTitle" styleClass="title-label" text="Sign In" style="-fx-font-size: 24px;"/>
+                <Label fx:id="mainSubtitle" styleClass="subtitle-label" text="Administrator Login" style="-fx-font-size: 13px;"/>
+            </VBox>
+    
+            <!-- ERROR LABEL MOVED TO TOP FOR VISIBILITY -->
+            <Label fx:id="errorLabel" styleClass="error-label" visible="false" managed="false" wrapText="true" alignment="CENTER" maxWidth="Infinity"/>
+
+            <!-- Standard Login Fields (Admin / Staff) -->
+            <VBox fx:id="loginFieldsContainer" spacing="12">
+                <VBox spacing="5">
+                    <Label text="Username" style="-fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <TextField fx:id="usernameField" promptText="Enter username" styleClass="text-field" style="-fx-padding: 8px;"/>
+                </VBox>
+                
+                <!-- Password Field with Toggle -->
+                <VBox spacing="5">
+                    <Label text="Password" style="-fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <HBox styleClass="field-container" alignment="CENTER_LEFT">
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <PasswordField fx:id="passwordField" promptText="Enter password" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 10;"/>
+                            <TextField fx:id="passwordTextField" promptText="Enter password" visible="false" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 10;"/>
+                        </StackPane>
+                        <Button fx:id="togglePasswordBtn" text="👁" onAction="#togglePasswordVisibility" styleClass="password-toggle-btn" focusTraversable="false" />
+                    </HBox>
+                </VBox>
+
+                <!-- Confirm Password Group with Toggle -->
+                <VBox spacing="5" fx:id="confirmPasswordGroup" visible="false" managed="false">
+                    <Label text="Confirm Password" style="-fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <HBox styleClass="field-container" alignment="CENTER_LEFT">
+                        <StackPane HBox.hgrow="ALWAYS">
+                            <PasswordField fx:id="confirmPasswordField" promptText="Confirm password" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 10;"/>
+                            <TextField fx:id="confirmPasswordTextField" promptText="Confirm password" visible="false" style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 10;"/>
+                        </StackPane>
+                        <Button fx:id="toggleConfirmBtn" text="👁" onAction="#toggleConfirmVisibility" styleClass="password-toggle-btn" focusTraversable="false" />
+                    </HBox>
+                </VBox>
+
+                <!-- Password Validation Info (Signup Only) -->
+                <VBox fx:id="passwordHintBox" style="-fx-background-color: #f8fafc; -fx-padding: 10; -fx-background-radius: 8;" visible="true" managed="true">
+                    <Label text="Password Requirements:" style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #334155;" />
+                    <Label wrapText="true" text="• 6 to 20 characters long&#10;• Include letters, numbers, and symbols" style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+                </VBox>
+    
+                <CheckBox fx:id="rememberMeCheckbox" text="Remember Me" style="-fx-text-fill: #0f172a; -fx-font-size: 12px;" maxWidth="Infinity" />
+            </VBox>
+    
+            <!-- Guest Identity Form (For Guest User Role) -->
+            <VBox fx:id="guestFieldsContainer" spacing="10" visible="false" managed="false">
+                 <VBox spacing="3">
+                    <TextField fx:id="guestFullName" promptText="Your full name" styleClass="text-field" style="-fx-padding: 8px;"/>
+                </VBox>
+                <VBox spacing="3">
+                    <Label text="Email Address" style="-fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <TextField fx:id="guestEmail" promptText="e.g. guest@example.com" styleClass="text-field" style="-fx-padding: 8px;"/>
+                </VBox>
+                <HBox spacing="8">
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="ID Type" style="-fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <ComboBox fx:id="guestIdType" maxWidth="Infinity" styleClass="text-field" promptText="Select ID" style="-fx-padding: 5px;"/>
+                    </VBox>
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="ID Number" style="-fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                        <TextField fx:id="guestIdNumber" promptText="ID number" styleClass="text-field" style="-fx-padding: 8px;"/>
+                    </VBox>
+                </HBox>
+                <VBox spacing="3">
+                    <Label text="Nationality" style="-fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <ComboBox fx:id="guestNationality" maxWidth="Infinity" styleClass="text-field" promptText="Select country" style="-fx-padding: 5px;"/>
+                </VBox>
+                <VBox spacing="3">
+                    <Label text="Guest Address / Location" style="-fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <TextField fx:id="guestAddress" promptText="Current address" styleClass="text-field" style="-fx-padding: 8px;"/>
+                </VBox>
+                <VBox spacing="3">
+                    <Label text="Phone Number" style="-fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <HBox spacing="5" alignment="CENTER_LEFT">
+                        <ComboBox fx:id="guestCountryCode" prefWidth="90" styleClass="text-field" style="-fx-padding: 3px;"/>
+                        <TextField fx:id="guestPhone" promptText="Mobile number" HBox.hgrow="ALWAYS" styleClass="text-field" style="-fx-padding: 8px;"/>
+                    </HBox>
+                </VBox>
+                <VBox spacing="3">
+                    <Label text="Check-in Date" style="-fx-text-fill: #0f172a; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+                    <DatePicker fx:id="guestDate" maxWidth="Infinity" styleClass="text-field" style="-fx-padding: 5px;"/>
+                </VBox>
+            </VBox>
+            
+            <VBox spacing="15" alignment="CENTER">
+                <Button fx:id="actionButton" text="Continue" onAction="#handleAction" maxWidth="Infinity" styleClass="button-primary"/>
+                
+                <HBox fx:id="registrationLinkBox" alignment="CENTER" spacing="5">
+                    <Label fx:id="togglePrefix" text="Don't have an account?" style="-fx-text-fill: #0f172a;" />
+                    <Hyperlink fx:id="toggleLink" text="Create one" onAction="#toggleMode" style="-fx-text-fill: #3b82f6; -fx-font-weight: bold;" />
+                </HBox>
+            </VBox>
+
+            <!-- Footer -->
+            <VBox styleClass="footer-container" alignment="CENTER" minHeight="55" prefHeight="55">
+                <Label text="© 2026 All Copyrights Reserved" styleClass="footer-text" />
+                <Label text="Developed by : AYISHESSHIM H.  HAWLTU B.   MASTEWAL A." styleClass="footer-text" />
+            </VBox>
+        </VBox>
+    </ScrollPane>
+
+
+</StackPane>

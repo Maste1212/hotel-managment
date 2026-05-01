@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox stylesheets="@css/application.css" spacing="15" styleClass="glass-pane" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.InventoryManagementController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label styleClass="title-label" text="📦 Global Inventory Hub" style="-fx-font-size: 28px;" minWidth="350" />
+        <Region HBox.hgrow="ALWAYS" />
+        
+        <TextField fx:id="searchField" promptText="Search SKU, name, or category..." styleClass="text-field" prefWidth="250" minWidth="200" />
+        
+        <Button text="Export Inventory" onAction="#handleExport" styleClass="button-secondary" minWidth="130" />
+        <Button text="Add New Item" onAction="#handleAdd" styleClass="button-primary" minWidth="140" />
+        <Button text="Delete Item" onAction="#handleDelete" styleClass="button-secondary" minWidth="120" />
+    </HBox>
+
+    <StackPane VBox.vgrow="ALWAYS">
+        <!-- Master View: DataGrid -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <Pagination fx:id="pagination" VBox.vgrow="ALWAYS" />
+            
+            <TableView fx:id="inventoryTable" visible="false" managed="false" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="skuColumn" text="SKU / Barcode Identifier" prefWidth="180" minWidth="150" />
+                    <TableColumn fx:id="itemNameColumn" text="Product Item Name" prefWidth="220" minWidth="180" />
+                    <TableColumn fx:id="categoryColumn" text="Item Category" prefWidth="150" minWidth="130" />
+                    <TableColumn fx:id="quantityColumn" text="Current Stock" prefWidth="120" minWidth="100" />
+                    <TableColumn fx:id="thresholdColumn" text="Minimum Threshold" prefWidth="150" minWidth="130" />
+                    <TableColumn fx:id="unitColumn" text="Unit of Measure" prefWidth="130" minWidth="110" />
+                    <TableColumn fx:id="priceColumn" text="Unit Price ($)" prefWidth="120" minWidth="100" />
+                    <TableColumn fx:id="locationColumn" text="Storage Location" prefWidth="160" minWidth="140" />
+                    <TableColumn fx:id="supplierColumn" text="Primary Supplier" prefWidth="180" minWidth="160" />
+                    <TableColumn fx:id="expiryColumn" text="Expiration Date" prefWidth="140" minWidth="120" />
+                    <TableColumn fx:id="hazardousColumn" text="Hazard Status" prefWidth="120" minWidth="100" />
+                    <TableColumn fx:id="actionsColumn" text="Management Actions" prefWidth="180" minWidth="160" />
+                </columns>
+            </TableView>
+            
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="Rows per page:" />
+                <ComboBox fx:id="pageSizeCombo" prefWidth="80" />
+            </HBox>
+        </VBox>
+
+        <!-- Detail View: Floating Overlay Card -->
+        <VBox fx:id="detailPane" maxWidth="480" maxHeight="700" spacing="10" styleClass="form-card" visible="false" managed="false" StackPane.alignment="CENTER">
+            <HBox alignment="CENTER_LEFT">
+                <VBox>
+                    <Label styleClass="subtitle-label" text="🌏 International Inventory Specs" />
+                    <Label text="Configure SKU, supplier, and safety protocols" style="-fx-font-size: 11px; -fx-text-fill: #64748b;" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="✕" onAction="#handleCancelDetail" style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 20px; -fx-cursor: hand;" />
+            </HBox>
+            
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS" hbarPolicy="NEVER">
+                <VBox spacing="15">
+                    <GridPane fx:id="detailGrid" hgap="15" vgap="12" disable="true">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="130" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        
+                        <!-- Essential Info -->
+                        <Label text="SKU / Barcode:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailSku" styleClass="text-field" promptText="e.g. SKU-123456" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                        <Label text="Item Name:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailItemName" styleClass="text-field" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+                        
+                        <Label text="Category:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="detailCategory" styleClass="combo-box" GridPane.rowIndex="2" GridPane.columnIndex="1" maxWidth="Infinity" />
+                        
+                        <Label text="Unit of Measure:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailUnit" styleClass="text-field" promptText="e.g. pcs, liters, kg" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                        <!-- Logistics -->
+                        <Separator GridPane.rowIndex="4" GridPane.columnSpan="2" />
+
+                        <Label text="Stock Quantity:" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailQuantity" styleClass="text-field" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+                        
+                        <Label text="Low Stock Alert:" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailThreshold" styleClass="text-field" GridPane.rowIndex="6" GridPane.columnIndex="1" />
+
+                        <Label text="Cost Price ($):" GridPane.rowIndex="7" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailPrice" styleClass="text-field" GridPane.rowIndex="7" GridPane.columnIndex="1" />
+
+                        <!-- Supplier & Location -->
+                        <Separator GridPane.rowIndex="8" GridPane.columnSpan="2" />
+
+                        <Label text="Primary Supplier:" GridPane.rowIndex="9" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailSupplier" styleClass="text-field" promptText="Vendor name or contact" GridPane.rowIndex="9" GridPane.columnIndex="1" />
+
+                        <Label text="Storage Location:" GridPane.rowIndex="10" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailLocation" styleClass="text-field" promptText="Aisle, Shelf, or Bin" GridPane.rowIndex="10" GridPane.columnIndex="1" />
+
+                        <Label text="Lead Time (Days):" GridPane.rowIndex="11" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailLeadTime" styleClass="text-field" promptText="Days to restock" GridPane.rowIndex="11" GridPane.columnIndex="1" />
+
+                        <Label text="Expiry Date:" GridPane.rowIndex="12" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailExpiry" styleClass="text-field" promptText="YYYY-MM-DD" GridPane.rowIndex="12" GridPane.columnIndex="1" />
+
+                        <!-- Safety & Misc -->
+                        <Separator GridPane.rowIndex="13" GridPane.columnSpan="2" />
+
+                        <Label text="Safety Protocols:" GridPane.rowIndex="14" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <VBox spacing="10" GridPane.rowIndex="14" GridPane.columnIndex="1">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Hazardous Material (Requires Care)" style="-fx-text-fill: #dc2626; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                <CheckBox fx:id="checkHazardous" />
+                            </HBox>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Repairable / Reusable Item" style="-fx-text-fill: #000000; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                <CheckBox fx:id="checkRepairable" />
+                            </HBox>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Completely Rebuildable Asset" style="-fx-text-fill: #000000; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                <CheckBox fx:id="checkRebuildable" />
+                            </HBox>
+                        </VBox>
+
+                        <Label text="Lifecycle Info:" GridPane.rowIndex="15" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextArea fx:id="detailUsage" styleClass="text-area" prefRowCount="3" promptText="Special handling instructions..." GridPane.rowIndex="15" GridPane.columnIndex="1" />
+                    </GridPane>
+                    
+                    <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+                        <Label fx:id="statusLabel" styleClass="status-label-success" wrapText="true" />
+                        <Button fx:id="btnSave" text="Save Inventory Specs" onAction="#handleSave" styleClass="button-primary" minWidth="180" />
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </StackPane>
+</VBox>

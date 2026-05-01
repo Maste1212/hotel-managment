@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox stylesheets="@css/application.css" spacing="20" styleClass="glass-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.PerformanceReportsController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <VBox spacing="5">
+            <Label styleClass="title-label" text="Performance Dashboard" />
+            <Label fx:id="subtitleLabel" styleClass="subtitle-label" text="Long-term Guest Experience &amp; Staff Accountability" />
+        </VBox>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Refresh Data" onAction="#loadData" styleClass="button-secondary" />
+    </HBox>
+
+    <!-- Top Stats Row -->
+    <HBox spacing="20">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label styleClass="stat-label" text="Daily Active Users" />
+            <Label fx:id="dailyUserLabel" styleClass="stat-value" text="0" />
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label styleClass="stat-label" text="Avg. Rating Today" />
+            <Label fx:id="avgRatingLabel" styleClass="stat-value" text="0.0" />
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label styleClass="stat-label" text="Resolved Orders (Today)" />
+            <Label fx:id="resolvedCountLabel" styleClass="stat-value" text="0" />
+        </VBox>
+    </HBox>
+
+    <!-- Filter & Table Section -->
+    <VBox spacing="10" VBox.vgrow="ALWAYS" styleClass="form-card">
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label text="Report Period:" style="-fx-font-weight: bold;" />
+            <ComboBox fx:id="periodCombo" onAction="#loadData" prefWidth="150" />
+            
+            <Separator orientation="VERTICAL" />
+            
+            <Label text="Filter Staff:" />
+            <TextField fx:id="staffFilterField" promptText="Search Staff Name..." prefWidth="200" />
+        </HBox>
+
+        <TableView fx:id="performanceTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="dateCol" text="Date/Time" prefWidth="150" />
+                <TableColumn fx:id="guestCol" text="Guest Name" prefWidth="120" />
+                <TableColumn fx:id="orderCol" text="Service Ordered" prefWidth="180" />
+                <TableColumn fx:id="staffCol" text="Serviced By" prefWidth="120" />
+                <TableColumn fx:id="ratingCol" text="Rating" prefWidth="80" />
+                <TableColumn fx:id="feedbackCol" text="Suggestions / Feedback" prefWidth="250" />
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>

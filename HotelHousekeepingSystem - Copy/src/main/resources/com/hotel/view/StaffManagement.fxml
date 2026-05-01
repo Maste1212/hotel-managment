@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox stylesheets="@css/application.css" spacing="20" styleClass="view-container" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.StaffManagementController">
+    <padding>
+        <Insets top="20" right="30" bottom="20" left="30"/>
+    </padding>
+
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label styleClass="hero-title" text="👥 Global Personnel Hub" style="-fx-text-fill: #1d4ed8; -fx-font-size: 28px;" />
+            <Label text="Manage employee profiles, payroll brackets, and work specializations." style="-fx-text-fill: #64748b;" />
+        </VBox>
+    </HBox>
+
+    <SplitPane dividerPositions="0.6" VBox.vgrow="ALWAYS" styleClass="transparent-split-pane" style="-fx-background-color: transparent;">
+        <!-- Staff List (Master) -->
+        <VBox spacing="15" styleClass="glass-pane" style="-fx-padding: 20;">
+            <Label styleClass="section-title" text="🗂️ Active Employee Roster" />
+            <TableView fx:id="staffTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="empIdCol" text="EMP ID" prefWidth="90" minWidth="80" />
+                    <TableColumn fx:id="fullNameCol" text="Full Name" prefWidth="180" minWidth="150" />
+                    <TableColumn fx:id="usernameCol" text="Username" prefWidth="120" minWidth="100" />
+                    <TableColumn fx:id="shiftCol" text="Work Shift" prefWidth="100" minWidth="90" />
+                    <TableColumn fx:id="specCol" text="Specialization" prefWidth="140" minWidth="120" />
+                    <TableColumn fx:id="salaryCol" text="Salary ($)" prefWidth="100" minWidth="90" />
+                </columns>
+            </TableView>
+            <HBox alignment="CENTER_RIGHT" spacing="15">
+                <Button text="Terminate Access" onAction="#handleDeleteStaff" styleClass="button-danger" />
+            </HBox>
+        </VBox>
+
+        <!-- Comprehensive Registration (Detail) -->
+        <VBox spacing="15" styleClass="form-card" style="-fx-padding: 25;">
+            <Label styleClass="section-title" text="➕ Official Staff Registration" />
+            
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" hbarPolicy="NEVER">
+                <VBox spacing="15">
+                    <GridPane hgap="15" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="120" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+
+                        <!-- Identification -->
+                        <Label text="Full Legal Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formFullName" promptText="e.g. John Doe" styleClass="text-field" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+
+                        <Label text="Email Address:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formEmail" promptText="john.doe@hotel.com" styleClass="text-field" GridPane.rowIndex="1" GridPane.columnIndex="1" />
+
+                        <Label text="Phone Number:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formPhone" promptText="+251..." styleClass="text-field" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                        <Label text="Employee ID:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formEmpId" promptText="HHS-001" styleClass="text-field" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                        <Separator GridPane.rowIndex="4" GridPane.columnSpan="2" />
+
+                        <!-- Account Access -->
+                        <Label text="System Username:" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formUsername" promptText="Staff login name" styleClass="text-field" GridPane.rowIndex="5" GridPane.columnIndex="1" />
+
+                        <Label text="Secure Password:" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <VBox spacing="2" GridPane.rowIndex="6" GridPane.columnIndex="1">
+                            <PasswordField fx:id="formPassword" promptText="Initial temporary password" styleClass="text-field" />
+                            <Label text="Criteria: 6-20 chars, include letters, numbers, and symbols" style="-fx-font-size: 10px; -fx-text-fill: #64748b;" />
+                        </VBox>
+
+                        <Separator GridPane.rowIndex="7" GridPane.columnSpan="2" />
+
+                        <!-- Logistics -->
+                        <Label text="Assigned Shift:" GridPane.rowIndex="8" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="formShiftCombo" maxWidth="Infinity" styleClass="combo-box" GridPane.rowIndex="8" GridPane.columnIndex="1" />
+
+                        <Label text="Specialization:" GridPane.rowIndex="9" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="formSpecCombo" maxWidth="Infinity" styleClass="combo-box" GridPane.rowIndex="9" GridPane.columnIndex="1" />
+
+                        <Label text="Monthly Salary ($):" GridPane.rowIndex="10" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="formSalary" promptText="0.00" styleClass="text-field" GridPane.rowIndex="10" GridPane.columnIndex="1" />
+
+                        <Label text="Joining Date:" GridPane.rowIndex="11" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <DatePicker fx:id="formJoinDate" maxWidth="Infinity" styleClass="date-picker" GridPane.rowIndex="11" GridPane.columnIndex="1" />
+                    </GridPane>
+
+                    <VBox spacing="10" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+                        <Button text="Generate Official Account" onAction="#handleCreateStaff" styleClass="button-primary" maxWidth="Infinity" prefHeight="45" />
+                        <Label fx:id="statusLabel" wrapText="true" style="-fx-font-weight: bold; -fx-text-fill: #16a34a;" />
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </SplitPane>
+</VBox>

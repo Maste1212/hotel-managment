@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox stylesheets="@css/application.css" spacing="15" styleClass="glass-pane" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.RoomMasterDetailController">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="15">
+        <Label styleClass="title-label" text="🏨 Global Room Management" minWidth="350" style="-fx-font-size: 26px;" />
+        <Region HBox.hgrow="ALWAYS" />
+        <TextField fx:id="searchField" promptText="Search rooms, types, or status..." styleClass="text-field" prefWidth="250" />
+        <Button text="Add New Room" onAction="#handleAdd" styleClass="button-primary" minWidth="140" />
+        <Button text="Delete Room" onAction="#handleDelete" styleClass="button-secondary" minWidth="120" />
+    </HBox>
+
+    <StackPane VBox.vgrow="ALWAYS">
+        <!-- Master View: DataGrid -->
+        <VBox spacing="10" VBox.vgrow="ALWAYS">
+            <Pagination fx:id="pagination" VBox.vgrow="ALWAYS" />
+            
+            <TableView fx:id="roomTable" visible="false" managed="false" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="60" minWidth="60" />
+                    <TableColumn fx:id="roomNumberColumn" text="Room Number" prefWidth="120" minWidth="110" />
+                    <TableColumn fx:id="statusColumn" text="Cleaning Status" prefWidth="150" minWidth="140" />
+                    <TableColumn fx:id="roomTypeColumn" text="Room Type" prefWidth="140" minWidth="130" />
+                    <TableColumn fx:id="floorColumn" text="Floor" prefWidth="70" minWidth="60" />
+                    <TableColumn fx:id="priceColumn" text="Rate ($)" prefWidth="100" minWidth="90" />
+                    <TableColumn fx:id="maxOccupancyColumn" text="Max Occupancy" prefWidth="130" minWidth="120" />
+                    <TableColumn fx:id="conditionColumn" text="Room Condition" prefWidth="140" minWidth="130" />
+                    <TableColumn fx:id="accessibleColumn" text="Accessibility" prefWidth="120" minWidth="110" />
+                    <TableColumn fx:id="bedTypeColumn" text="Bed Type" prefWidth="120" minWidth="110" />
+                    <TableColumn fx:id="occupancyColumn" text="Guest Status" prefWidth="130" minWidth="120" />
+                    <TableColumn fx:id="assignedStaffColumn" text="Assigned Staff" prefWidth="160" minWidth="150" />
+                    <TableColumn fx:id="lastCleanedColumn" text="Last Cleaned Date" prefWidth="180" minWidth="170" />
+                    <TableColumn fx:id="actionsColumn" text="Control Actions" prefWidth="180" minWidth="160" />
+                </columns>
+            </TableView>
+            
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label text="Rows per page:" />
+                <ComboBox fx:id="pageSizeCombo" prefWidth="80" />
+            </HBox>
+        </VBox>
+
+        <!-- Detail View: Floating Overlay Card (International Standard) -->
+        <VBox fx:id="detailPane" maxWidth="480" maxHeight="620" spacing="10" styleClass="form-card" visible="false" managed="false" StackPane.alignment="CENTER">
+            <HBox alignment="CENTER_LEFT">
+                <Label styleClass="subtitle-label" text="🌐 International Room Specs" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button text="X" onAction="#handleCancelDetail" style="-fx-background-color: transparent; -fx-text-fill: #64748b; -fx-font-size: 18px; -fx-cursor: hand;" />
+            </HBox>
+            
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+                <VBox spacing="12">
+                    <GridPane fx:id="detailGrid" hgap="10" vgap="10" disable="true">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="130" />
+                            <ColumnConstraints hgrow="ALWAYS" />
+                        </columnConstraints>
+                        
+                        <!-- Section: Core Info -->
+                        <Label text="Room Number:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailRoomNumber" styleClass="text-field" GridPane.rowIndex="0" GridPane.columnIndex="1" />
+                        
+                        <Label text="Room Type:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="detailRoomType" styleClass="combo-box" GridPane.rowIndex="1" GridPane.columnIndex="1" maxWidth="Infinity" />
+                        
+                        <Label text="Floor / Level:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailFloor" styleClass="text-field" GridPane.rowIndex="2" GridPane.columnIndex="1" />
+
+                        <Label text="Price / Night ($):" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailPrice" styleClass="text-field" GridPane.rowIndex="3" GridPane.columnIndex="1" />
+
+                        <!-- Section: Status & Ops -->
+                        <Label text="Housekeeping Status:" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="detailStatus" styleClass="combo-box" GridPane.rowIndex="4" GridPane.columnIndex="1" maxWidth="Infinity" />
+                        
+                        <Label text="Guest Occupancy:" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="detailOccupancy" styleClass="combo-box" GridPane.rowIndex="5" GridPane.columnIndex="1" maxWidth="Infinity" />
+                        
+                        <Label text="Assigned Staff:" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailAssignedStaff" styleClass="text-field" GridPane.rowIndex="6" GridPane.columnIndex="1" />
+
+                        <!-- Section: International Standards -->
+                        <Label text="Max Occupancy:" GridPane.rowIndex="7" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailMaxOccupancy" styleClass="text-field" promptText="Total people" GridPane.rowIndex="7" GridPane.columnIndex="1" />
+
+                        <Label text="Room Size (sqm):" GridPane.rowIndex="8" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextField fx:id="detailRoomSize" styleClass="text-field" promptText="e.g. 45 sqm" GridPane.rowIndex="8" GridPane.columnIndex="1" />
+
+                        <Label text="Room Condition:" GridPane.rowIndex="9" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="detailCondition" styleClass="combo-box" GridPane.rowIndex="9" GridPane.columnIndex="1" maxWidth="Infinity" />
+
+                        <Label text="Bed Configuration:" GridPane.rowIndex="10" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="detailBedType" styleClass="combo-box" GridPane.rowIndex="10" GridPane.columnIndex="1" maxWidth="Infinity" />
+
+                        <Label text="Primary View:" GridPane.rowIndex="11" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <ComboBox fx:id="detailView" styleClass="combo-box" GridPane.rowIndex="11" GridPane.columnIndex="1" maxWidth="Infinity" />
+
+                        <Label text="Included Amenities:" GridPane.rowIndex="12" GridPane.columnIndex="0" style="-fx-font-weight: bold;" />
+                        <TextArea fx:id="detailAmenities" styleClass="text-area" prefRowCount="2" promptText="WiFi, AC, TV, Mini-bar..." GridPane.rowIndex="12" GridPane.columnIndex="1" />
+
+                        <VBox spacing="10" GridPane.rowIndex="13" GridPane.columnIndex="1">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Allow Smoking in Room" style="-fx-text-fill: #000000; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                <CheckBox fx:id="checkSmoking" />
+                            </HBox>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Full Wheelchair Access" style="-fx-text-fill: #000000; -fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+                                <CheckBox fx:id="checkAccessible" />
+                            </HBox>
+                        </VBox>
+                    </GridPane>
+                    
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Label fx:id="statusLabel" styleClass="status-label-success" wrapText="true" />
+                        <Button fx:id="btnSave" text="Update Global Standards" onAction="#handleSave" styleClass="button-primary" minWidth="180" />
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </StackPane>
+</VBox>

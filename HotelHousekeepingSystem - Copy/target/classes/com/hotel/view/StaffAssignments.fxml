@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox stylesheets="@css/application.css" spacing="25" styleClass="view-container" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.StaffAssignmentsController">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <VBox spacing="5">
+        <Label styleClass="hero-title" text="My Assigned Guests" style="-fx-text-fill: #1d4ed8;" />
+        <Label text="View your assigned reservations and guest locations for check-in preparation." style="-fx-text-fill: #64748b;" />
+    </VBox>
+
+    <TableView fx:id="assignmentTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="roomCol" text="Room" prefWidth="80" />
+            <TableColumn fx:id="guestCol" text="Guest Name" prefWidth="150" />
+            <TableColumn fx:id="addressCol" text="Address" prefWidth="250" />
+            <TableColumn fx:id="phoneCol" text="Phone" prefWidth="120" />
+            <TableColumn fx:id="checkInCol" text="Check-In" prefWidth="120" />
+            <TableColumn fx:id="statusCol" text="Status" prefWidth="120" />
+        </columns>
+    </TableView>
+
+    <HBox fx:id="detailBox" spacing="20" styleClass="glass-pane" style="-fx-padding: 20;" alignment="CENTER_LEFT" visible="false" managed="false">
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Target Guest Address" style="-fx-font-weight: bold; -fx-text-fill: #1d4ed8;" />
+            <Label fx:id="detailedAddress" text="---" wrapText="true" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+        </VBox>
+        <Button text="Refresh My Tasks" onAction="#handleRefresh" styleClass="button-secondary" />
+    </HBox>
+
+    <Label fx:id="statusLabel" style="-fx-font-weight: bold; -fx-text-fill: #16a34a;" />
+
+</VBox>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.chart.StackedBarChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox stylesheets="@css/application.css" spacing="20" styleClass="glass-pane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.DashboardController">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <Label styleClass="title-label" text="⚙️ Operational Metrics" />
+        <Region HBox.hgrow="ALWAYS" />
+        <VBox alignment="CENTER_RIGHT">
+             <Label fx:id="efficiencyLabel" styleClass="subtitle-label" text="Cleaning Efficiency: 0m" />
+             <Label style="-fx-text-fill: #1e293b; -fx-font-size: 11px;" text="Next refresh in: 10s" />
+        </VBox>
+    </HBox>
+
+    <!-- Stat Cards Row -->
+    <HBox spacing="20" styleClass="stat-container">
+        <!-- Total Rooms -->
+        <HBox spacing="15" styleClass="stat-card" HBox.hgrow="ALWAYS" onMouseClicked="#handleTotalRoomsClick">
+            <VBox styleClass="stat-icon-wrapper">
+                <Label styleClass="stat-icon" text="🏨" />
+            </VBox>
+            <VBox>
+                <Label styleClass="stat-label" text="TOTAL ROOMS" />
+                <Label fx:id="totalRoomsLabel" styleClass="stat-value" text="0" />
+            </VBox>
+        </HBox>
+        
+        <!-- Dirty Rooms -->
+        <HBox spacing="15" styleClass="stat-card" HBox.hgrow="ALWAYS" onMouseClicked="#handleDirtyRoomsClick">
+            <VBox styleClass="stat-icon-wrapper" style="-fx-background-color: #fee2e2;">
+                <Label styleClass="stat-icon" text="🧹" style="-fx-text-fill: #ef4444;" />
+            </VBox>
+            <VBox>
+                <Label styleClass="stat-label" text="DIRTY (ACTION)" />
+                <Label fx:id="dirtyRoomsLabel" styleClass="stat-value" text="0" />
+            </VBox>
+        </HBox>
+
+        <!-- Pending Maintenance -->
+        <HBox spacing="15" styleClass="stat-card" HBox.hgrow="ALWAYS" onMouseClicked="#handleMaintenanceClick">
+            <VBox styleClass="stat-icon-wrapper" style="-fx-background-color: #fef3c7;">
+                <Label styleClass="stat-icon" text="🛠" style="-fx-text-fill: #f59e0b;" />
+            </VBox>
+            <VBox>
+                <Label styleClass="stat-label" text="MAINTENANCE" />
+                <Label fx:id="maintenanceLabel" styleClass="stat-value" text="0" />
+            </VBox>
+        </HBox>
+
+        <!-- Low Stock -->
+        <HBox spacing="15" styleClass="stat-card" HBox.hgrow="ALWAYS" onMouseClicked="#handleLowInventoryClick">
+            <VBox styleClass="stat-icon-wrapper" style="-fx-background-color: #f0fdf4;">
+                <Label styleClass="stat-icon" text="📦" style="-fx-text-fill: #22c55e;" />
+            </VBox>
+            <VBox>
+                <Label styleClass="stat-label" text="LOW INVENTORY" />
+                <Label fx:id="lowStockLabel" styleClass="stat-value" text="0" />
+            </VBox>
+        </HBox>
+    </HBox>
+
+    <SplitPane dividerPositions="0.65" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+        <!-- Left Side: Visual Metrics (PieChart and StackedBarChart) -->
+        <HBox spacing="10" style="-fx-padding: 10;">
+            <PieChart fx:id="taskCompletionChart" title="Room Status Dist" prefWidth="300" prefHeight="300" />
+            <StackedBarChart fx:id="productivityChart" title="Staff Workload" prefWidth="350" prefHeight="300">
+                <xAxis>
+                    <CategoryAxis label="Staff Member" />
+                </xAxis>
+                <yAxis>
+                    <NumberAxis label="Rooms" />
+                </yAxis>
+            </StackedBarChart>
+        </HBox>
+
+        <!-- Right Side: Room Status Grid layout via FlowPane -->
+        <VBox spacing="10" style="-fx-padding: 10;">
+            <Label styleClass="subtitle-label" text="📈 Live Room Status" />
+            <FlowPane fx:id="roomStatusGrid" hgap="10" vgap="10" />
+            
+            <Label styleClass="subtitle-label" text="Inventory Alerts" style="-fx-padding: 20 0 0 0;" />
+            <ListView fx:id="inventoryAlertsList" VBox.vgrow="ALWAYS" />
+        </VBox>
+    </SplitPane>
+</VBox>

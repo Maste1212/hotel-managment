@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<VBox stylesheets="@css/application.css" spacing="25" styleClass="view-container" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hotel.controller.GuestBookingController">
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <VBox spacing="10">
+        <Label styleClass="hero-title" text="Book Your Stay" style="-fx-text-fill: #1d4ed8;" />
+        <Label text="Select your check-in dates to see available premium rooms." style="-fx-text-fill: #64748b; -fx-font-size: 14px;" />
+    </VBox>
+
+    <!-- Date Selection Area -->
+    <HBox spacing="30" alignment="CENTER_LEFT" styleClass="glass-pane" style="-fx-padding: 20;">
+        <VBox spacing="8">
+            <Label text="Check-In Date" style="-fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+            <DatePicker fx:id="checkInPicker" promptText="Select date" prefWidth="180" styleClass="text-field" />
+        </VBox>
+        <VBox spacing="8">
+            <Label text="Check-Out Date" style="-fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+            <DatePicker fx:id="checkOutPicker" promptText="Select date" prefWidth="180" styleClass="text-field" />
+        </VBox>
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <Label text="Guest Address / Location" style="-fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+            <TextField fx:id="addressField" promptText="Enter your current address or location" styleClass="text-field" />
+        </VBox>
+        <VBox spacing="8" prefWidth="280">
+            <Label text="Phone Number" style="-fx-font-weight: bold; -fx-text-fill: #1e293b;" />
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                 <ComboBox fx:id="countryCodeCombo" prefWidth="90" styleClass="text-field" />
+                 <TextField fx:id="phoneField" promptText="Mobile number" HBox.hgrow="ALWAYS" styleClass="text-field" />
+            </HBox>
+        </VBox>
+        <Button text="Refresh Availability" onAction="#handleRefresh" styleClass="button-secondary" prefHeight="45" />
+    </HBox>
+
+    <Separator />
+
+    <!-- Results Area -->
+    <VBox spacing="15" VBox.vgrow="ALWAYS">
+        <Label styleClass="section-title" text="Available Premium Rooms" />
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+            <FlowPane fx:id="roomGrid" hgap="20" vgap="20" prefWrapLength="800" />
+        </ScrollPane>
+    </VBox>
+
+    <HBox alignment="CENTER" spacing="20">
+        <Label fx:id="statusLabel" style="-fx-font-weight: bold;" />
+    </HBox>
+</VBox>
